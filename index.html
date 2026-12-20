@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Typing Speed Challenge</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+  <h1>Typing Speed Challenge</h1>
+  <p class="sub">Type the text below as fast and accurately as you can.</p>
+
+  <div class="controls">
+    <select id="time" aria-label="Time limit">
+      <option value="30">30 seconds</option>
+      <option value="60" selected>60 seconds</option>
+      <option value="120">120 seconds</option>
+    </select>
+    <select id="level" aria-label="Difficulty">
+      <option value="easy">Easy</option>
+      <option value="medium" selected>Medium</option>
+      <option value="hard">Hard</option>
+    </select>
+    <button class="primary" id="restart">New test</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="timeLeft">60</b><span>Seconds left</span></div>
+    <div class="stat"><b id="wpm">0</b><span>Words per minute</span></div>
+    <div class="stat"><b id="acc">100%</b><span>Accuracy</span></div>
+    <div class="stat"><b id="err">0</b><span>Mistakes</span></div>
+  </div>
+
+  <div class="bar"><i id="progress"></i></div>
+
+  <div class="text" id="text" tabindex="0" aria-label="Typing area"></div>
+  <textarea id="input" aria-label="Type here" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  <p class="hint" id="hint">Click the text box and start typing. The timer starts with your first key.</p>
+
+  <div class="result" id="result">
+    <h2>Time's up!</h2>
+    <p>Speed: <b id="rWpm">0</b> WPM</p>
+    <p>Accuracy: <b id="rAcc">0%</b></p>
+    <p>Mistakes: <b id="rErr">0</b></p>
+    <p id="rank"></p>
+    <button class="primary" id="again" style="margin-top:12px">Try again</button>
+  </div>
+
+  <p class="best">Best score this session: <b id="best">0</b> WPM</p>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

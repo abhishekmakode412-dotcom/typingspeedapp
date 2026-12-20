@@ -1,0 +1,48 @@
+:root{
+    --bg:#14213d; --panel:#1d2d50; --ink:#f1f5f9; --muted:#94a3b8;
+    --key:#fca311; --ok:#4ade80; --bad:#f87171; --line:#2c3e68;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Trebuchet MS",Verdana,sans-serif;
+    background:var(--bg);color:var(--ink);
+    min-height:100vh;display:flex;justify-content:center;padding:24px 16px;
+  }
+  .app{width:100%;max-width:780px}
+  h1{font-size:2rem;margin-bottom:4px}
+  .sub{color:var(--muted);margin-bottom:20px}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  select,button{
+    font:inherit;padding:10px 16px;border-radius:8px;border:2px solid var(--line);
+    background:var(--panel);color:var(--ink);cursor:pointer;
+  }
+  button.primary{background:var(--key);border-color:var(--key);color:#14213d;font-weight:bold}
+  button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--key);outline-offset:2px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+  .stat{background:var(--panel);border-radius:10px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:1.8rem;color:var(--key)}
+  .stat span{color:var(--muted);font-size:.85rem}
+  .bar{height:8px;background:var(--panel);border-radius:4px;overflow:hidden;margin-bottom:16px}
+  .bar i{display:block;height:100%;width:100%;background:var(--key);transition:width 1s linear}
+  .text{
+    background:var(--panel);border-radius:12px;padding:22px;
+    font-family:"Courier New",monospace;font-size:1.35rem;line-height:2;
+    min-height:150px;user-select:none;
+  }
+  .text span.ok{color:var(--ok)}
+  .text span.bad{color:var(--bad);background:rgba(248,113,113,.2);border-radius:3px}
+  .text span.cur{border-bottom:3px solid var(--key)}
+  textarea{
+    position:absolute;opacity:0;pointer-events:none;
+  }
+  .hint{color:var(--muted);margin-top:10px;font-size:.9rem}
+  .result{
+    display:none;background:var(--panel);border:2px solid var(--key);
+    border-radius:12px;padding:22px;margin-top:16px;text-align:center;
+  }
+  .result.show{display:block}
+  .result h2{margin-bottom:8px}
+  .result p{margin:4px 0}
+  .best{margin-top:16px;color:var(--muted)}
+  @media(max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.text{font-size:1.1rem}}
+  @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
